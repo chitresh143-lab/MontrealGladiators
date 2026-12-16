@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Montreal Gladiators Cricket Club | Since 2024</title>
+    
+    <!-- Inline SVG Favicon matching the Black & Gold Gladiators Crest -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Ccircle cx='120' cy='120' r='118' fill='%23000000' stroke='%23F7B733' stroke-width='4'/%3E%3Cpath d='M120 55 L95 72 L95 118 L120 138 L145 118 L145 72 Z' fill='%23F7B733'/%3E%3Ctext x='120' y='182' text-anchor='middle' fill='%23FDE08D' font-family='sans-serif' font-weight='900' font-size='32'%3EMTL%3C/text%3E%3C/svg%3E">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Teko (Athletic Display) & Inter (Clean Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Teko:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for crisp athletic & UI icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind Custom Configuration: Obsidian Black, Radiant Gold & Amber-Orange -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Teko', 'sans-serif'],
+                    },
+                    colors: {
+                        gladiator: {
+                            black: '#000000',
+                            obsidian: '#050505',
+                            charcoal: '#0E0E10',
+                            surface: '#141417',
+                            gold: '#F7B733',
+                            goldLight: '#FDE08D',
+                            amber: '#F27D16',
+                            burnt: '#D95B16',
+                            stone: '#B8B2A6',
+                        }
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "linear-gradient(to right bottom, rgba(0, 0, 0, 0.94), rgba(14, 14, 16, 0.88)), url('https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=1920&q=80')",
+                        'pitch-texture': "radial-gradient(circle at 20% 20%, rgba(247, 183, 51, 0.11) 0%, transparent 45%), radial-gradient(circle at 80% 80%, rgba(242, 125, 22, 0.09) 0%, transparent 45%)",
+                        'gold-gradient': "linear-gradient(135deg, #FDE08D 0%, #F7B733 52%, #F27D16 100%)",
+                        'gold-gradient-hover': "linear-gradient(135deg, #FFF0B8 0%, #F7B733 60%, #D95B16 100%)"
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Utility Classes & Micro-animations -->
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #F7B733;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #F27D16;
+        }
+
+        /* Diagonal Athletic Cut */
+        .clip-diagonal {
+            clip-path: polygon(0 0, 100% 0, 100% 94%, 0 100%);
+        }
+        @media (max-width: 768px) {
+            .clip-diagonal {
+                clip-path: polygon(0 0, 100% 0, 100% 97%, 0 100%);
+            }
+        }
+
+        /* Dark Glassmorphism Card with Gold/Amber Border */
+        .gladiator-card {
+            background: rgba(20, 20, 23, 0.92);
+            border: 1px solid rgba(247, 183, 51, 0.22);
+            transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .gladiator-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(247, 183, 51, 0.72);
+            box-shadow: 0 14px 34px -10px rgba(247, 183, 51, 0.26);
+        }
+
+        /* Metallic Gold Text Gradient Utility */
+        .text-metallic-gold {
+            background: linear-gradient(180deg, #FDE08D 0%, #F7B733 55%, #F27D16 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-gladiator-obsidian text-[#F8F9FA] font-sans antialiased selection:bg-gladiator-gold selection:text-black overflow-x-hidden">
+
+    <!-- ===================================================================== -->
+    <!-- TOP NAVIGATION BAR                                                    -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-black/95 backdrop-blur-md border-b border-gladiator-gold/25">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Custom SVG Brand Crest & Wordmark (Black & Gold Gladiators Since 2024) -->
+                <a href="#home" class="flex items-center gap-3.5 group focus:outline-none">
+                    <div class="w-14 h-14 flex-shrink-0 transition-transform duration-300 group-hover:scale-105">
+                        <svg viewBox="0 0 240 240" class="w-full h-full drop-shadow-[0_4px_12px_rgba(247,183,51,0.3)]" xmlns="http://www.w3.org/2000/svg" aria-label="Montreal Gladiators Crest">
+                            <defs>
+                                <linearGradient id="navGoldMain" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#FDE08D"/>
+                                    <stop offset="50%" stop-color="#F7B733"/>
+                                    <stop offset="100%" stop-color="#F27D16"/>
+                                </linearGradient>
+                                <linearGradient id="navGoldVert" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#FDE08D"/>
+                                    <stop offset="55%" stop-color="#F7B733"/>
+                                    <stop offset="100%" stop-color="#E87A14"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Outer Black Circle -->
+                            <circle cx="120" cy="120" r="117" fill="#000000" stroke="url(#navGoldMain)" stroke-width="3"/>
+                            <!-- Crossed Cricket Bats -->
+                            <g transform="translate(120,108) rotate(-35) translate(-120,-108)">
+                                <rect x="116" y="34" width="8" height="44" rx="2" fill="url(#navGoldMain)"/>
+                                <rect x="114" y="32" width="12" height="5" rx="1.5" fill="#FDE08D"/>
+                                <path d="M108 78 L132 78 L132 132 L120 139 L108 132 Z" fill="url(#navGoldMain)"/>
+                                <line x1="120" y1="78" x2="120" y2="128" stroke="#000000" stroke-width="2" opacity="0.45"/>
+                            </g>
+                            <g transform="translate(120,108) rotate(35) translate(-120,-108)">
+                                <rect x="116" y="34" width="8" height="44" rx="2" fill="url(#navGoldMain)"/>
+                                <rect x="114" y="32" width="12" height="5" rx="1.5" fill="#FDE08D"/>
+                                <path d="M108 78 L132 78 L132 132 L120 139 L108 132 Z" fill="url(#navGoldMain)"/>
+                                <line x1="120" y1="78" x2="120" y2="128" stroke="#000000" stroke-width="2" opacity="0.45"/>
+                            </g>
+                            <!-- Plume -->
+                            <polygon points="113,56 111,34 117,30 118,55" fill="url(#navGoldVert)"/>
+                            <polygon points="118,55 118,26 123,28 122,55" fill="#FDE08D"/>
+                            <polygon points="123,55 125,31 129,35 126,56" fill="#F27D16"/>
+                            <!-- Helmet -->
+                            <path d="M98 73 C101 62 110 57 119 56 L119 61 C111 63 105 68 102 74 Z" fill="url(#navGoldMain)"/>
+                            <path d="M142 73 C139 62 130 57 121 56 L121 61 C129 63 135 68 138 74 Z" fill="url(#navGoldMain)"/>
+                            <path d="M120 59 L120 135 L113 130 L113 96 L108 94 L108 125 L96 113 L98 76 C105 70 113 64 120 59 Z" fill="url(#navGoldVert)"/>
+                            <path d="M102 85 L113 90 L112 96 L102 92 Z" fill="#000000"/>
+                            <path d="M122 59 C129 64 137 70 144 76 L146 113 L127 132 L127 94 L139 89 L138 82 L122 89 Z" fill="#000000" stroke="url(#navGoldMain)" stroke-width="3"/>
+                            <!-- Collar -->
+                            <path d="M89 124 C95 135 107 143 120 148 L120 158 C102 151 89 140 83 129 Z" fill="url(#navGoldMain)"/>
+                            <path d="M151 124 C145 135 133 143 120 148 L120 153 C135 147 147 137 154 127 Z" fill="url(#navGoldMain)"/>
+                            <!-- SINCE 2024 -->
+                            <text x="84" y="165" text-anchor="middle" fill="#F7B733" font-family="Teko, sans-serif" font-weight="700" font-size="14" letter-spacing="1.5">SINCE</text>
+                            <text x="156" y="165" text-anchor="middle" fill="#F7B733" font-family="Teko, sans-serif" font-weight="700" font-size="14" letter-spacing="1.5">2024</text>
+                            <!-- GLADIATORS -->
+                            <text x="120" y="191" text-anchor="middle" fill="url(#navGoldVert)" font-family="Teko, sans-serif" font-weight="700" font-size="31" letter-spacing="1.8">GLADIATORS</text>
+                            <!-- Cricket Ball O -->
+                            <circle cx="143" cy="181" r="8.5" fill="url(#navGoldMain)" stroke="#000000" stroke-width="1.5"/>
+                            <path d="M137 176 Q143 181 149 186" fill="none" stroke="#000000" stroke-width="1.3" stroke-dasharray="2,1.5"/>
+                            <!-- Speed Swooshes -->
+                            <path d="M126 196 Q142 195 153 189" fill="none" stroke="#F7B733" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M131 201 Q145 199 154 193" fill="none" stroke="#F27D16" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-display text-2xl sm:text-3xl font-bold tracking-wider uppercase text-white block leading-none">
+                            Montreal <span class="text-gladiator-gold">Gladiators</span>
+                        </span>
+                        <span class="text-[11px] uppercase tracking-[0.22em] text-gladiator-stone font-semibold block mt-0.5" data-i18n="clubSubtitle">
+                            Cricket Club • Since 2024
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-8 text-sm font-semibold uppercase tracking-wider">
+                    <a href="#home" class="text-white hover:text-gladiator-gold transition-colors" data-i18n="navHome">Home</a>
+                    <a href="#roster" class="text-gladiator-stone hover:text-gladiator-gold transition-colors" data-i18n="navRoster">Roster</a>
+                </nav>
+
+                <!-- Action Controls: Language Switcher + Join CTA -->
+                <div class="hidden sm:flex items-center gap-4">
+                    <button id="langToggle" aria-label="Switch Language" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gladiator-surface border border-gladiator-gold/30 hover:border-gladiator-gold text-xs font-bold tracking-wider transition-all">
+                        <span id="langEN" class="px-2.5 py-1 rounded-full bg-gold-gradient text-black font-extrabold transition-all">EN</span>
+                        <span id="langFR" class="px-2.5 py-1 rounded-full text-gladiator-stone transition-all">FR</span>
+                    </button>
+
+                    <a href="#join" class="px-5 py-2.5 rounded-xl bg-gold-gradient hover:bg-gold-gradient-hover text-black font-display text-lg uppercase font-bold tracking-wider shadow-lg shadow-gladiator-gold/25 transition-all transform hover:-translate-y-0.5" data-i18n="navJoin">
+                        Join Team
+                    </a>
+                </div>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobileMenuBtn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl bg-gladiator-surface border border-gladiator-gold/30 text-gladiator-gold hover:bg-gladiator-gold hover:text-black transition-colors">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Slide-Down Drawer -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-gladiator-charcoal border-b border-gladiator-gold/30 px-4 pt-3 pb-6 space-y-3">
+            <a href="#home" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-white hover:bg-gladiator-surface font-semibold uppercase tracking-wider" data-i18n="navHome">Home</a>
+            <a href="#roster" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-gladiator-stone hover:bg-gladiator-surface font-semibold uppercase tracking-wider" data-i18n="navRoster">Roster</a>
+            <div class="pt-3 border-t border-gladiator-gold/20 flex items-center justify-between gap-3">
+                <button onclick="toggleLanguage()" class="px-4 py-2 rounded-xl bg-black border border-gladiator-gold/30 text-xs font-bold uppercase text-gladiator-goldLight">
+                    <i class="fas fa-globe mr-1.5 text-gladiator-gold"></i> EN / FR
+                </button>
+                <a href="#join" class="mobile-nav-link flex-1 text-center py-2.5 rounded-xl bg-gold-gradient text-black font-display text-lg uppercase font-bold tracking-wider" data-i18n="navJoin">
+                    Join Team
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- HERO SECTION                                                          -->
+    <!-- ===================================================================== -->
+    <section id="home" class="relative bg-hero-pattern bg-cover bg-center clip-diagonal pt-16 pb-24 lg:py-28 border-b border-gladiator-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Column: Headline & Primary CTAs -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-gladiator-surface/90 border border-gladiator-gold/40 text-xs font-bold uppercase tracking-widest text-gladiator-goldLight">
+                        <span class="w-2 h-2 rounded-full bg-gladiator-gold animate-pulse"></span>
+                        <span data-i18n="heroBadge">SINCE 2024 • MONTREAL, QC • QUÉBEC PREMIER CRICKET</span>
+                    </div>
+
+                    <h1 class="font-display text-5xl sm:text-7xl lg:text-8xl font-bold uppercase leading-[0.95] tracking-tight text-white">
+                        <span data-i18n="heroTitle1">Forge Your Legacy</span><br>
+                        <span class="text-metallic-gold" data-i18n="heroTitle2">On The Pitch</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-zinc-300 max-w-2xl leading-relaxed" data-i18n="heroDesc">
+                        Montreal’s premier competitive and community cricket club. Uniting passionate athletes from Parc Jeanne-Mance to the West Island with elite coaching, fierce sportsmanship, and championship ambition.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#join" class="px-7 py-4 rounded-xl bg-gold-gradient hover:bg-gold-gradient-hover text-black font-display text-2xl uppercase font-extrabold tracking-wider shadow-xl shadow-gladiator-gold/25 transition-all transform hover:-translate-y-0.5 flex items-center gap-2.5">
+                            <span data-i18n="heroCtaPrimary">Join Team</span>
+                            <i class="fas fa-arrow-right text-base"></i>
+                        </a>
+                        <a href="#roster" class="px-7 py-4 rounded-xl bg-gladiator-surface/90 hover:bg-black border border-gladiator-gold/40 hover:border-gladiator-gold text-white font-display text-2xl uppercase font-bold tracking-wider transition-all" data-i18n="heroCtaSecondary">
+                            Meet The Squad
+                        </a>
+                    </div>
+
+                    <!-- Founding Highlight -->
+                    <div class="pt-6 border-t border-gladiator-gold/20 inline-flex items-center gap-4">
+                        <div class="px-4 py-2.5 rounded-xl bg-gladiator-surface/90 border border-gladiator-gold/30 flex items-center gap-3">
+                            <span class="font-display text-3xl sm:text-4xl font-bold text-gladiator-gold leading-none">2024</span>
+                            <span class="text-xs uppercase tracking-wider text-gladiator-stone font-semibold" data-i18n="statTrophies">Founded in Montréal</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Large Circular Gladiators Crest Showcase -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-72 h-72 sm:w-96 sm:h-96 flex items-center justify-center">
+                        <div class="absolute inset-0 rounded-full bg-gladiator-gold/15 blur-3xl"></div>
+                        <svg viewBox="0 0 240 240" class="w-full h-full relative z-10 drop-shadow-[0_20px_50px_rgba(247,183,51,0.28)]" xmlns="http://www.w3.org/2000/svg" aria-label="Montreal Gladiators Official Emblem">
+                            <defs>
+                                <linearGradient id="heroGoldMain" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#FDE08D"/>
+                                    <stop offset="50%" stop-color="#F7B733"/>
+                                    <stop offset="100%" stop-color="#F27D16"/>
+                                </linearGradient>
+                                <linearGradient id="heroGoldVert" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#FDE08D"/>
+                                    <stop offset="55%" stop-color="#F7B733"/>
+                                    <stop offset="100%" stop-color="#E87A14"/>
+                                </linearGradient>
+                            </defs>
+                            <circle cx="120" cy="120" r="117" fill="#000000" stroke="url(#heroGoldMain)" stroke-width="3.5"/>
+                            <g transform="translate(120,108) rotate(-35) translate(-120,-108)">
+                                <rect x="116" y="34" width="8" height="44" rx="2" fill="url(#heroGoldMain)"/>
+                                <rect x="114" y="32" width="12" height="5" rx="1.5" fill="#FDE08D"/>
+                                <path d="M108 78 L132 78 L132 132 L120 139 L108 132 Z" fill="url(#heroGoldMain)"/>
+                                <line x1="120" y1="78" x2="120" y2="128" stroke="#000000" stroke-width="2" opacity="0.45"/>
+                            </g>
+                            <g transform="translate(120,108) rotate(35) translate(-120,-108)">
+                                <rect x="116" y="34" width="8" height="44" rx="2" fill="url(#heroGoldMain)"/>
+                                <rect x="114" y="32" width="12" height="5" rx="1.5" fill="#FDE08D"/>
+                                <path d="M108 78 L132 78 L132 132 L120 139 L108 132 Z" fill="url(#heroGoldMain)"/>
+                                <line x1="120" y1="78" x2="120" y2="128" stroke="#000000" stroke-width="2" opacity="0.45"/>
+                            </g>
+                            <polygon points="113,56 111,34 117,30 118,55" fill="url(#heroGoldVert)"/>
+                            <polygon points="118,55 118,26 123,28 122,55" fill="#FDE08D"/>
+                            <polygon points="123,55 125,31 129,35 126,56" fill="#F27D16"/>
+                            <path d="M98 73 C101 62 110 57 119 56 L119 61 C111 63 105 68 102 74 Z" fill="url(#heroGoldMain)"/>
+                            <path d="M142 73 C139 62 130 57 121 56 L121 61 C129 63 135 68 138 74 Z" fill="url(#heroGoldMain)"/>
+                            <path d="M120 59 L120 135 L113 130 L113 96 L108 94 L108 125 L96 113 L98 76 C105 70 113 64 120 59 Z" fill="url(#heroGoldVert)"/>
+                            <path d="M102 85 L113 90 L112 96 L102 92 Z" fill="#000000"/>
+                            <path d="M122 59 C129 64 137 70 144 76 L146 113 L127 132 L127 94 L139 89 L138 82 L122 89 Z" fill="#000000" stroke="url(#heroGoldMain)" stroke-width="3"/>
+                            <path d="M89 124 C95 135 107 143 120 148 L120 158 C102 151 89 140 83 129 Z" fill="url(#heroGoldMain)"/>
+                            <path d="M151 124 C145 135 133 143 120 148 L120 153 C135 147 147 137 154 127 Z" fill="url(#heroGoldMain)"/>
+                            <text x="84" y="165" text-anchor="middle" fill="#F7B733" font-family="Teko, sans-serif" font-weight="700" font-size="14" letter-spacing="1.5">SINCE</text>
+                            <text x="156" y="165" text-anchor="middle" fill="#F7B733" font-family="Teko, sans-serif" font-weight="700" font-size="14" letter-spacing="1.5">2024</text>
+                            <text x="120" y="191" text-anchor="middle" fill="url(#heroGoldVert)" font-family="Teko, sans-serif" font-weight="700" font-size="31" letter-spacing="1.8">GLADIATORS</text>
+                            <circle cx="143" cy="181" r="8.5" fill="url(#heroGoldMain)" stroke="#000000" stroke-width="1.5"/>
+                            <path d="M137 176 Q143 181 149 186" fill="none" stroke="#000000" stroke-width="1.3" stroke-dasharray="2,1.5"/>
+                            <path d="M126 196 Q142 195 153 189" fill="none" stroke="#F7B733" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M131 201 Q145 199 154 193" fill="none" stroke="#F27D16" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SQUAD ROSTER SECTION                                                  -->
+    <!-- ===================================================================== -->
+    <section id="roster" class="py-20 lg:py-28 bg-pitch-texture border-b border-gladiator-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-[0.25em] text-gladiator-gold block mb-2" data-i18n="rosterEyebrow">
+                    First XI & Core Squad
+                </span>
+                <h2 class="font-display text-4xl sm:text-6xl font-bold uppercase tracking-tight text-white" data-i18n="rosterTitle">
+                    Meet The Gladiators
+                </h2>
+                <div class="w-20 h-1 bg-gold-gradient mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Dynamic Roster Cards Grid -->
+            <div id="rosterGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- JOIN TEAM / TRIAL REGISTRATION SECTION                                -->
+    <!-- ===================================================================== -->
+    <section id="join" class="py-20 lg:py-28 bg-gladiator-charcoal">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="gladiator-card rounded-3xl p-8 sm:p-12 border-gladiator-gold/40 shadow-2xl">
+                <div class="text-center max-w-2xl mx-auto mb-8">
+                    <span class="text-xs font-bold uppercase tracking-[0.25em] text-gladiator-gold block mb-2">
+                        Montreal Gladiators Recruitment
+                    </span>
+                    <h2 class="font-display text-4xl sm:text-6xl font-bold uppercase text-white" data-i18n="joinTitle">
+                        Step Into The Arena
+                    </h2>
+                    <p class="text-zinc-300 mt-2 text-sm sm:text-base" data-i18n="joinDesc">
+                        Ready to wear Black and Gold? Come and join us for a net practice session. Date and time will be sent to you.
+                    </p>
+                </div>
+
+                <form id="trialForm" class="space-y-5">
+                    <div class="grid sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-gladiator-stone mb-1.5">Full Name *</label>
+                            <input type="text" id="fullName" required placeholder="e.g. Aarav Patel" class="w-full px-4 py-3 rounded-xl bg-black border border-gladiator-gold/30 text-white text-sm focus:outline-none focus:border-gladiator-gold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-gladiator-stone mb-1.5">Email Address *</label>
+                            <input type="email" id="emailAddress" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-black border border-gladiator-gold/30 text-white text-sm focus:outline-none focus:border-gladiator-gold">
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-gladiator-stone mb-1.5">Phone / WhatsApp *</label>
+                            <input type="tel" id="phoneNumber" required placeholder="+1 (514) 555-0199" class="w-full px-4 py-3 rounded-xl bg-black border border-gladiator-gold/30 text-white text-sm focus:outline-none focus:border-gladiator-gold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-gladiator-stone mb-1.5">Primary Discipline</label>
+                            <select id="playerRole" class="w-full px-4 py-3 rounded-xl bg-black border border-gladiator-gold/30 text-white text-sm focus:outline-none focus:border-gladiator-gold">
+                                <option value="Top-Order Batsman">Top-Order Batsman</option>
+                                <option value="All-Rounder">All-Rounder</option>
+                                <option value="Fast / Medium Bowler">Fast / Medium Bowler</option>
+                                <option value="Spin Bowler">Spin Bowler</option>
+                                <option value="Wicket-Keeper">Wicket-Keeper</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-gladiator-stone mb-2">Playing Experience</label>
+                        <div class="grid grid-cols-3 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="experience" value="Club / League" checked class="peer sr-only">
+                                <div class="text-center py-2.5 px-3 rounded-xl bg-black border border-gladiator-gold/25 text-xs font-bold uppercase text-gladiator-stone peer-checked:bg-gold-gradient peer-checked:text-black peer-checked:border-transparent transition-all">
+                                    Club / League
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="experience" value="University / School" class="peer sr-only">
+                                <div class="text-center py-2.5 px-3 rounded-xl bg-black border border-gladiator-gold/25 text-xs font-bold uppercase text-gladiator-stone peer-checked:bg-gold-gradient peer-checked:text-black peer-checked:border-transparent transition-all">
+                                    University
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="experience" value="Social / Beginner" class="peer sr-only">
+                                <div class="text-center py-2.5 px-3 rounded-xl bg-black border border-gladiator-gold/25 text-xs font-bold uppercase text-gladiator-stone peer-checked:bg-gold-gradient peer-checked:text-black peer-checked:border-transparent transition-all">
+                                    Beginner
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 rounded-xl bg-gold-gradient hover:bg-gold-gradient-hover text-black font-display text-2xl uppercase font-extrabold tracking-wider shadow-xl shadow-gladiator-gold/20 transition-all" data-i18n="submitTrialBtn">
+                        Register For Club Trials
+                    </button>
+                </form>
+
+                <!-- Confirmation Box -->
+                <div id="trialConfirmation" class="hidden text-center py-8 space-y-4">
+                    <div class="w-16 h-16 rounded-full bg-gladiator-gold/20 border border-gladiator-gold text-gladiator-gold flex items-center justify-center mx-auto text-3xl">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h3 class="font-display text-3xl uppercase font-bold text-white">Registration Received!</h3>
+                    <button onclick="resetTrialForm()" class="px-6 py-2.5 rounded-xl bg-black border border-gladiator-gold/40 text-xs font-bold uppercase tracking-wider text-gladiator-goldLight hover:border-gladiator-gold">
+                        Register Another Player
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- FOOTER                                                                -->
+    <!-- ===================================================================== -->
+    <footer class="bg-black border-t border-gladiator-gold/25 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-gladiator-surface border border-gladiator-gold/50 flex items-center justify-center font-display text-xl font-bold text-gladiator-gold">
+                    MG
+                </div>
+                <div>
+                    <span class="font-display text-xl uppercase font-bold tracking-wider text-white">Montreal Gladiators</span>
+                    <p class="text-xs text-gladiator-stone">Since 2024 • Montréal, Québec, Canada</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-6 text-xs font-semibold uppercase tracking-wider text-gladiator-stone">
+                <a href="#home" class="hover:text-gladiator-gold transition-colors">Home</a>
+                <a href="#roster" class="hover:text-gladiator-gold transition-colors">Roster</a>
+                <a href="#join" class="hover:text-gladiator-gold transition-colors">Join Team</a>
+            </div>
+
+            <p class="text-xs text-zinc-500">
+                © 2024–2026 Montreal Gladiators Cricket Club. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+    <!-- ===================================================================== -->
+    <script>
+        /**
+         * 1. DATA REPOSITORY: PLAYERS & BILINGUAL TRANSLATIONS
+         */
+        const playersData = [
+            { id: 'p1', name: 'Pankaj Jaryal', number: '01' },
+            { id: 'p2', name: 'Sunny', number: '02' },
+            { id: 'p3', name: 'Kalyan', number: '03' },
+            { id: 'p4', name: 'Chitresh', number: '04' },
+            { id: 'p5', name: 'Gurpreet Singh', number: '05' },
+            { id: 'p6', name: 'Jay', number: '06' },
+            { id: 'p7', name: 'Laksh Kapoor', number: '07' },
+            { id: 'p8', name: 'Swaraj', number: '08' }
+        ];
+
+        const translations = {
+            en: {
+                clubSubtitle: "Cricket Club • Since 2024",
+                navHome: "Home",
+                navRoster: "Roster",
+                navJoin: "Join Team",
+                heroBadge: "SINCE 2024 • MONTREAL, QC • QUÉBEC PREMIER CRICKET",
+                heroTitle1: "Forge Your Legacy",
+                heroTitle2: "On The Pitch",
+                heroDesc: "Montreal’s premier competitive and community cricket club. Uniting passionate athletes from Parc Jeanne-Mance to the West Island with elite coaching, fierce sportsmanship, and championship ambition.",
+                heroCtaPrimary: "Join Team",
+                heroCtaSecondary: "Meet The Squad",
+                statTrophies: "Founded in Montréal",
+                rosterEyebrow: "First XI & Core Squad",
+                rosterTitle: "Meet The Gladiators",
+                joinTitle: "Step Into The Arena",
+                joinDesc: "Ready to wear Black and Golder? Come and join us for a net practice session. Date and time will be sent to you.",
+                submitTrialBtn: "Register For Club Trials"
+            },
+            fr: {
+                clubSubtitle: "Club de Cricket • Depuis 2024",
+                navHome: "Accueil",
+                navRoster: "Équipe",
+                navJoin: "Rejoindre l'Équipe",
+                heroBadge: "DEPUIS 2024 • MONTRÉAL, QC • CRICKET PREMIER DU QUÉBEC",
+                heroTitle1: "Forgez Votre Légende",
+                heroTitle2: "Sur Le Terrain",
+                heroDesc: "Le club de cricket compétitif et communautaire de référence à Montréal. Unissant les athlètes passionnés du Parc Jeanne-Mance à l'Ouest-de-l'Île avec un encadrement d'élite.",
+                heroCtaPrimary: "Rejoindre l'Équipe",
+                heroCtaSecondary: "Découvrir l'Équipe",
+                statTrophies: "Fondé à Montréal",
+                rosterEyebrow: "Équipe Première & Effectif",
+                rosterTitle: "Découvrez Les Gladiateurs",
+                joinTitle: "Entrez Dans L'Arène",
+                joinDesc: "Prêt à porter le Noir et Or ? Venez nous rejoindre pour une séance d'entraînement au filet. La date et l'heure vous seront envoyées.",
+                submitTrialBtn: "S'inscrire Aux Essais"
+            }
+        };
+
+        /**
+         * 2. STATE MANAGEMENT
+         */
+        let currentLang = 'en';
+
+        /**
+         * 3. RENDER FUNCTIONS (ROSTER)
+         */
+        function renderRoster() {
+            const grid = document.getElementById('rosterGrid');
+
+            grid.innerHTML = playersData.map(player => {
+                const initials = player.name.split(' ').map(n => n[0]).join('');
+                return `
+                <div class="gladiator-card rounded-2xl overflow-hidden group">
+                    <!-- Top Athletic Banner -->
+                    <div class="h-28 bg-gradient-to-r from-black via-[#171308] to-[#2b1a04] relative p-4 flex justify-end items-start border-b border-gladiator-gold/25">
+                        <span class="font-display text-5xl font-bold text-gladiator-gold/25 group-hover:text-gladiator-gold/60 transition-colors leading-none">
+                            #${player.number}
+                        </span>
+                    </div>
+
+                    <!-- Avatar Circle & Player Name -->
+                    <div class="px-5 pb-6 relative">
+                        <div class="w-16 h-16 -mt-8 rounded-2xl bg-black border-2 border-gladiator-gold flex items-center justify-center font-display text-2xl font-bold text-gladiator-goldLight shadow-lg">
+                            ${initials}
+                        </div>
+
+                        <div class="mt-4">
+                            <h3 class="font-display text-2xl uppercase font-bold text-white group-hover:text-gladiator-gold transition-colors">
+                                ${player.name}
+                            </h3>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        /**
+         * 4. BILINGUAL SWITCHER (EN / FR)
+         */
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'fr' : 'en';
+            const btnEN = document.getElementById('langEN');
+            const btnFR = document.getElementById('langFR');
+
+            if (currentLang === 'fr') {
+                btnFR.className = 'px-2.5 py-1 rounded-full bg-gold-gradient text-black font-extrabold transition-all';
+                btnEN.className = 'px-2.5 py-1 rounded-full text-gladiator-stone transition-all';
+            } else {
+                btnEN.className = 'px-2.5 py-1 rounded-full bg-gold-gradient text-black font-extrabold transition-all';
+                btnFR.className = 'px-2.5 py-1 rounded-full text-gladiator-stone transition-all';
+            }
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    el.textContent = translations[currentLang][key];
+                }
+            });
+        }
+
+        /**
+         * 5. EVENT LISTENERS & INITIALIZATION
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            renderRoster();
+
+            // Language Toggle
+            document.getElementById('langToggle').addEventListener('click', toggleLanguage);
+
+            // Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            // Trial Form Submission
+            document.getElementById('trialForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                document.getElementById('trialForm').classList.add('hidden');
+                document.getElementById('trialConfirmation').classList.remove('hidden');
+            });
+        });
+
+        function resetTrialForm() {
+            document.getElementById('trialForm').reset();
+            document.getElementById('trialConfirmation').classList.add('hidden');
+            document.getElementById('trialForm').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
